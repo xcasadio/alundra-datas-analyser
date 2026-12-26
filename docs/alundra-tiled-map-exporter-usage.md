@@ -8,7 +8,7 @@ Depuis la racine du depot, lancer l'extracteur depuis `AlundraTools/AlundraTools
 
 ```powershell
 Push-Location AlundraTools\AlundraTools
-dotnet ..\AlundraDataExtractor\bin\Debug\net9.0-windows\AlundraDataExtractor.dll "D:\development\repo\Alundra Remake\Alundra (France)\Alundra (France)_extracted" "D:\development\repo\Alundra Remake\remaster-data-extracted"
+dotnet ..\AlundraDataExtractor\bin\Debug\net9.0-windows\AlundraDataExtractor.dll "D:\development\repo\Alundra Remake\Alundra (France)\Alundra (France)_extracted" "D:\development\repo\alundra-datas-analyser\deploy\data-extracted"
 Pop-Location
 ```
 
@@ -22,7 +22,7 @@ Si le binaire Debug standard est verrouille par une session de validation, const
 ```powershell
 dotnet build AlundraTools/AlundraDataExtractor/AlundraDataExtractor.csproj -p:BaseOutputPath=obj\copilot-build\manual\
 Push-Location AlundraTools\AlundraTools
-dotnet ..\AlundraDataExtractor\obj\copilot-build\manual\Debug\net9.0-windows\AlundraDataExtractor.dll "D:\development\repo\Alundra Remake\Alundra (France)\Alundra (France)_extracted" "D:\development\repo\Alundra Remake\remaster-data-extracted"
+dotnet ..\AlundraDataExtractor\obj\copilot-build\manual\Debug\net9.0-windows\AlundraDataExtractor.dll "D:\development\repo\Alundra Remake\Alundra (France)\Alundra (France)_extracted" "D:\development\repo\alundra-datas-analyser\deploy\data-extracted"
 Pop-Location
 ```
 
@@ -37,7 +37,7 @@ Deux sorties image ont un layout configurable ; le tileset Tiled et le spriteshe
 
 ```powershell
 Push-Location AlundraTools\AlundraTools
-dotnet ..\AlundraDataExtractor\bin\Debug\net9.0-windows\AlundraDataExtractor.dll "D:\development\repo\Alundra Remake\Alundra (France)\Alundra (France)_extracted" "D:\development\repo\Alundra Remake\remaster-data-extracted" --tiled-tileset-layout original --spritesheet-layout compact
+dotnet ..\AlundraDataExtractor\bin\Debug\net9.0-windows\AlundraDataExtractor.dll "D:\development\repo\Alundra Remake\Alundra (France)\Alundra (France)_extracted" "D:\development\repo\alundra-datas-analyser\deploy\data-extracted" --tiled-tileset-layout original --spritesheet-layout compact
 Pop-Location
 ```
 
@@ -67,11 +67,11 @@ Ouvrir directement `map_N.tmj` dans Tiled. Le fichier reference le tileset exter
 Le validateur structurel ne lance pas le runtime du jeu. Il lit les fichiers exportes et verifie les dimensions, les plages de GID, l'image de tileset, les couches d'objets, le compagnon brut et les animations Tiled :
 
 ```powershell
-& .\scripts\validate-tiled-export.ps1 -DataPath "D:\development\repo\Alundra Remake\remaster-data-extracted\data" -MapName map_0
+& .\scripts\validate-tiled-export.ps1 -DataPath "D:\development\repo\alundra-datas-analyser\deploy\data-extracted\data" -MapName map_0
 ```
 
 Pour couvrir aussi les animations de tiles, utiliser une carte animee telle que `map_10` dans l'extraction de reference actuelle :
 
 ```powershell
-& .\scripts\validate-tiled-export.ps1 -DataPath "D:\development\repo\Alundra Remake\remaster-data-extracted\data" -MapName map_10
+& .\scripts\validate-tiled-export.ps1 -DataPath "D:\development\repo\alundra-datas-analyser\deploy\data-extracted\data" -MapName map_10
 ```

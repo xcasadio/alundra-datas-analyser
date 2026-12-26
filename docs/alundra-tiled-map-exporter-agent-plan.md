@@ -322,7 +322,7 @@ Périmètre : rendre les futurs travaux d’agent faciles à vérifier.
 Commande ajoutée :
 
 ```powershell
-& .\scripts\validate-tiled-export.ps1 -DataPath "D:\development\repo\Alundra Remake\remaster-data-extracted\data" -MapName map_0
+& .\scripts\validate-tiled-export.ps1 -DataPath "D:\development\repo\alundra-datas-analyser\deploy\data-extracted\data" -MapName map_0
 ```
 
 Validation :
